@@ -16,10 +16,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Check out repository
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Install uv
-              uses: astral-sh/setup-uv@v8.1.0
+              uses: astral-sh/setup-uv@v9.0.0
               with:
                 enable-cache: true
 
@@ -31,10 +31,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Check out repository
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Install uv
-              uses: astral-sh/setup-uv@v8.1.0
+              uses: astral-sh/setup-uv@v9.0.0
               with:
                 enable-cache: true
 
@@ -49,10 +49,10 @@ jobs:
             python-version: ['3.11', '3.12', '3.13', '3.14']
         steps:
             - name: Check out repository
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Install uv
-              uses: astral-sh/setup-uv@v8.1.0
+              uses: astral-sh/setup-uv@v9.0.0
               with:
                 enable-cache: true
 
@@ -66,7 +66,7 @@ jobs:
               run: uv run poe tests
 
             - name: Coveralls
-              uses: coverallsapp/github-action@v2.3.6
+              uses: coverallsapp/github-action@v2.3.8
               with:
                 file: coverage.xml
                 parallel: true
@@ -78,6 +78,6 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Finalize coveralls reports
-              uses: coverallsapp/github-action@v2.3.6
+              uses: coverallsapp/github-action@v2.3.8
               with:
                 parallel-finished: true
